@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #app {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    background: #05070b;
+    color: #dfe2ed;
+    overflow: hidden;
+    font-family: Inter, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer components {
+  /* 玻璃拟态 HUD 浮层 */
+  .hud-glass {
+    background: rgba(13, 19, 31, 0.72);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  .hud-glass-strong {
+    background: rgba(15, 19, 27, 0.9);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6);
+  }
+
+  /* 文字选区配色 */
+  ::selection {
+    background: rgba(0, 255, 178, 0.25);
+    color: #f0f4fc;
+  }
+}
+
+/* Element Plus 图层抽屉与深色主题对齐 */
+.layer-drawer {
+  --el-drawer-bg-color: rgba(15, 19, 27, 0.94);
+}
+
+.layer-drawer .el-drawer__header {
+  margin-bottom: 12px;
+  color: #dfe2ed;
+}
+
+.layer-drawer .el-drawer__body {
+  padding: 16px 20px;
+}
+
+/* Cesium 隐藏默认版权条以外的多余控件 */
+.cesium-viewer-bottom {
+  display: none !important;
+}
+
+.cesium-widget-credits {
+  opacity: 0.35;
+  font-size: 9px !important;
+}
