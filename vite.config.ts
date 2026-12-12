@@ -4,7 +4,6 @@ import cesium from 'vite-plugin-cesium'
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  base: '/multiMap/',
   plugins: [vue(), cesium()],
   server: {
     host: true,
